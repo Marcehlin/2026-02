@@ -1,0 +1,53 @@
+#
+###############################
+# Exemplo do GS para um vetor bivariado de variáveis binárias
+###############################
+#
+# simula valores de uma distribuição discreta
+#
+rDiscreta<-function(p){
+ u<-runif(1)
+ P<-cumsum(p)
+ val<-sum(P<u)+1
+ val}
+#
+P<-matrix(c(0.667,0.8,0.714,0.833),2,2,byrow=T) # matriz com as probabilidades condicionais de cada variável assumir o valor 0
+P
+#
+X1<-NULL
+X2<-NULL
+X1[1]<-1 # como minha função acima simula valores 1 e 2 e não 0 e 1, vou simular 1 como sendo o valor zero e o valor 2 como sendo o valor 1 da variável. No final, corrijo isso.
+X2[1]<-1 # como minha função acima simula valores 1 e 2 e não 0 e 1, vou simular 1 como sendo o valor zero e o valor 2 como sendo o valor 1 da variável. No final, corrijo isso.
+#
+set.seed(100)
+iter<-5000
+#
+for (it in 2:iter){
+	X1[it]<-rDiscreta(c(P[1,X2[it-1]],1-P[1,X2[it-1]]))
+	X2[it]<-rDiscreta(c(P[2,X1[it]],1-P[2,X1[it]]))}	# percebam que para simular de X2 já uso o valor mais atual simulado de X1.
+X1<-X1-1 # arrumando para ter 0 e 1 e não 1 e 2
+X2<-X2-1 # arrumando para ter 0 e 1 e não 1 e 2
+#
+#
+#### conferindo se a amostra parece realmente ser da distribuição que desejamos mesmo
+#### sem conferir convergência.
+#
+round(table(X1)/iter,3) # distribuição marginal de X1 simulada
+round(table(X2)/iter,3) # distribuição marginal de X2 simulada
+round(table(X1,X2)/iter,3) # distribuição conjunta de X1 e X2 simulada
+#
+plot(X1)
+plot(X2)
+#
+# se considerarmos apenas os primeiros valores simulados, provavelmente a cadeia ainda não atingiu a distribuição de convergência e não podemos falar que a amostra simulada é oriunda da distribuição de interesse
+#
+round(table(X1[1:100])/100,3) # distribuição marginal de X1 simulada
+round(table(X2[1:100])/100,3) # distribuição marginal de X2 simulada
+round(table(X1[1:100],X2[1:100])/100,3) # distribuição conjunta de X1 e X2 simulada
+#
+# se consideramos os valores finais, ai já estamos na distribuição equilíbrio
+#
+round(table(X1[4001:5000])/1000,3) # distribuição marginal de X1 simulada
+round(table(X2[4001:5000])/1000,3) # distribuição marginal de X2 simulada
+round(table(X1[4001:5000],X2[4001:5000])/1000,3) # distribuição conjunta de X1 e X2 simulada
+

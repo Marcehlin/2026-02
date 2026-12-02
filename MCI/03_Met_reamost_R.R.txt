@@ -22,9 +22,6 @@ for (i in 1:B){
 }
 hist(cor_boot,breaks=20)
 epb<-sqrt(var(cor_boot))
-
-vicio_boot<-mean(cor_boot)-cor(law[,1],law[,2])
-quantile(cor_boot,c(0.025,0.975))
 #
 ########## amostras iid da população 
 #
@@ -201,6 +198,7 @@ hist(beta_boot,breaks=25,xlim=c(0.2,1.6), main="Ream. dos pares")
 ### Intervalos de confiança 95% para alfa e beta
 quantile(alpha_boot,c(0.025,0.975))
 quantile(beta_boot,c(0.025,0.975))
+
 
 
 

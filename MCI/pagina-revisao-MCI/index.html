@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Revisão MCI — Banco de questões</title>
+  <!-- Tudo é local (fontes, KaTeX e dados): o site funciona offline, aberto direto do disco -->
+  <link rel="stylesheet" href="katex/katex.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="pular" href="#questao">Pular para a questão</a>
+
+  <div class="pagina">
+    <!-- Nome grande no canto superior esquerdo -->
+    <header class="topo">
+      <p class="hud hud-sobre-fundo">Métodos Computacionalmente Intensivos · UFSCar 2026/2</p>
+      <h1 class="nome">Revisão MCI</h1>
+    </header>
+
+    <div class="grade">
+      <!-- Coluna esquerda: bloco de objetivo + menu de unidades -->
+      <aside class="lateral">
+        <div class="objetivo">
+          <p class="obj-titulo">Banco de questões</p>
+          <p class="obj-sub" id="obj-sub">110 questões</p>
+          <p class="obj-caminho" id="caminho">Revisão / Unidade 01</p>
+        </div>
+        <nav class="menu" id="menu" aria-label="Unidades">
+          <!-- preenchido pelo script.js -->
+        </nav>
+      </aside>
+
+      <main class="conteudo">
+        <!-- Painel da questão -->
+        <section class="painel" id="questao" aria-labelledby="titulo-unidade">
+          <div class="painel-topo">
+            <div>
+              <p class="hud" id="rotulo-questao">Unidade 01 · Questão 1 de 5</p>
+              <h2 id="titulo-unidade">Introdução e revisão</h2>
+            </div>
+            <button type="button" class="btn btn-pequeno" id="zerar-unidade">Zerar unidade</button>
+          </div>
+
+          <div class="progresso" aria-hidden="true"><span id="barra-unidade"></span></div>
+          <p class="progresso-legenda" id="legenda-unidade">0 de 5 respondidas</p>
+
+          <div class="controles">
+            <label class="campo">
+              <span class="hud">Ir para a questão</span>
+              <select id="ir"></select>
+            </label>
+            <label class="campo">
+              <span class="hud">Mostrar</span>
+              <select id="filtro">
+                <option value="todas">Todas</option>
+                <option value="nao">Não respondidas</option>
+                <option value="errei">Que errei</option>
+                <option value="acertei">Que acertei</option>
+              </select>
+            </label>
+            <div class="campo campo-embaralhar">
+              <span class="hud">Ordem</span>
+              <div class="linha-embaralhar">
+                <label class="chk"><input type="checkbox" id="embaralhar"> Embaralhar</label>
+                <button type="button" class="btn btn-pequeno" id="sortear" hidden>Novo sorteio</button>
+              </div>
+            </div>
+          </div>
+
+          <p class="aviso" id="aviso" role="status" aria-live="polite"></p>
+
+          <article class="cartao-questao" id="cartao" aria-live="polite">
+            <!-- preenchido pelo script.js -->
+          </article>
+
+          <div class="navegacao">
+            <button type="button" class="prompt" id="anterior"><span class="tecla">P</span>Anterior</button>
+            <button type="button" class="prompt" id="revelar"><span class="tecla">R</span>Mostrar resposta</button>
+            <button type="button" class="prompt" id="proxima"><span class="tecla">N</span>Próxima</button>
+          </div>
+          <p class="atalhos">Atalhos: <kbd>A</kbd>–<kbd>E</kbd> ou <kbd>1</kbd>–<kbd>5</kbd> respondem · <kbd>N</kbd> próxima · <kbd>P</kbd> anterior · <kbd>R</kbd> mostrar resposta</p>
+        </section>
+
+        <!-- Placar -->
+        <section class="painel" id="placar" aria-labelledby="titulo-placar">
+          <p class="hud">Placar</p>
+          <h2 id="titulo-placar">Desempenho</h2>
+          <dl class="ficha" id="ficha-geral"></dl>
+          <p class="nota">A taxa de acerto conta só a <strong>primeira</strong> resposta de cada questão. Mostrar a resposta antes de tentar conta como erro.</p>
+          <div class="tabela-rolagem">
+            <table class="tabela-placar">
+              <thead>
+                <tr><th scope="col">Unidade</th><th scope="col">Respondidas</th><th scope="col">Acertos</th><th scope="col">Taxa de acerto</th><th scope="col"><span class="sr">Ações</span></th></tr>
+              </thead>
+              <tbody id="corpo-placar"></tbody>
+            </table>
+          </div>
+          <div class="placar-rodape">
+            <button type="button" class="btn" id="zerar-tudo">Zerar todo o progresso</button>
+          </div>
+        </section>
+
+        <p class="rodape">Questões baseadas em <code>MCI_Resumo.ipynb</code> e <code>MCI_Listas.ipynb</code>. Progresso salvo neste navegador.</p>
+      </main>
+    </div>
+  </div>
+
+  <!-- Janela de confirmação (zerar progresso) -->
+  <dialog id="dialogo" aria-labelledby="dialogo-titulo">
+    <div class="dialogo-interno">
+      <div class="dialogo-topo">
+        <span class="hud" id="dialogo-titulo">Confirmar</span>
+        <button type="button" class="fechar" id="dialogo-fechar" aria-label="Fechar">✕</button>
+      </div>
+      <p id="dialogo-msg"></p>
+      <div class="dialogo-acoes">
+        <button type="button" class="btn" id="dialogo-cancelar">Cancelar</button>
+        <button type="button" class="btn btn-confirmar" id="dialogo-ok">Zerar</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="katex/katex.min.js"></script>
+  <script src="katex/auto-render.min.js"></script>
+  <script src="questoes.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

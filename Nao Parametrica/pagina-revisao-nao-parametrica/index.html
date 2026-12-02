@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Revisão · Estatística Não Paramétrica</title>
+
+  <!-- Fontes do guia de estética -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Barlow+Condensed:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- KaTeX (cópia local na pasta katex/): renderiza as fórmulas escritas entre $...$ mesmo sem internet -->
+  <link rel="stylesheet" href="katex/katex.min.css">
+  <script defer src="katex/katex.min.js"></script>
+  <script defer src="katex/contrib/auto-render.min.js"></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <h1 class="nome">Revisão NP</h1>
+    <p class="sub-nome">Estatística Não Paramétrica · banco de questões</p>
+  </header>
+
+  <div class="grade">
+    <!-- Coluna esquerda: objetivo + menu de unidades -->
+    <aside class="lateral">
+      <div class="objetivo">
+        <p class="objetivo-titulo">Modo de estudo</p>
+        <p class="objetivo-sub" id="objetivo-sub">Todas as unidades</p>
+        <p class="objetivo-caminho" id="caminho">REVISÃO / TODAS</p>
+      </div>
+      <nav class="menu" id="menu" aria-label="Unidades"></nav>
+    </aside>
+
+    <!-- Coluna direita: painéis -->
+    <main class="conteudo">
+      <!-- Filtros -->
+      <section class="painel painel-filtros" aria-label="Filtros">
+        <p class="hud">Filtros</p>
+        <div class="filtros">
+          <label class="campo">
+            <span class="hud">Ir para a questão</span>
+            <select id="f-topico"></select>
+          </label>
+          <label class="campo">
+            <span class="hud">Mostrar</span>
+            <select id="f-status">
+              <option value="todas">Todas</option>
+              <option value="pendentes">Não respondidas</option>
+              <option value="erradas">Que errei</option>
+              <option value="certas">Que acertei</option>
+            </select>
+          </label>
+          <label class="campo campo-check">
+            <input type="checkbox" id="f-embaralhar">
+            <span class="hud">Embaralhar ordem</span>
+          </label>
+        </div>
+        <div class="progresso" aria-label="Progresso no filtro atual">
+          <div class="progresso-linha">
+            <span class="hud">Progresso</span>
+            <span class="hud" id="progresso-texto">0 / 0</span>
+          </div>
+          <div class="barra"><div class="barra-cheia" id="barra"></div></div>
+        </div>
+        <!-- só aparece quando uma unidade está selecionada -->
+        <button class="ver-explica btn-zerar-unidade" id="btn-zerar-unidade" type="button" hidden>Zerar esta unidade</button>
+      </section>
+
+      <!-- Questão -->
+      <section class="painel painel-questao" id="questao" aria-live="polite">
+        <div class="questao-cabecalho">
+          <span class="tipo" id="q-topico">—</span>
+          <span class="hud" id="q-posicao">—</span>
+        </div>
+        <div id="q-corpo"></div>
+      </section>
+
+      <!-- Estatísticas -->
+      <section class="painel" id="estatisticas">
+        <p class="hud">Placar</p>
+        <h2>Seu desempenho</h2>
+        <p class="nota">Conta só a <strong>primeira</strong> resposta de cada questão. Fica salvo neste navegador.</p>
+        <dl class="ficha" id="ficha"></dl>
+        <div class="tabela-wrap">
+          <table class="tabela">
+            <thead><tr><th>Unidade</th><th>Respondidas</th><th>Acertos</th><th>Taxa</th><th><span class="sr-only">Ações</span></th></tr></thead>
+            <tbody id="tabela-unidades"></tbody>
+          </table>
+        </div>
+        <button class="prompt" id="btn-zerar" type="button"><span class="tecla">Z</span>Zerar todo o progresso</button>
+      </section>
+    </main>
+  </div>
+
+  <!-- Confirmação para zerar -->
+  <dialog id="dlg-zerar">
+    <div class="dlg-interno">
+      <div class="dlg-cab">
+        <span class="hud">Confirmar</span>
+        <button class="dlg-x" type="button" data-fechar aria-label="Fechar">✕</button>
+      </div>
+      <p id="dlg-texto">Apagar todas as respostas e o placar? Isso não pode ser desfeito.</p>
+      <div class="dlg-acoes">
+        <button class="prompt" type="button" data-fechar><span class="tecla">N</span>Cancelar</button>
+        <button class="prompt" type="button" id="btn-zerar-ok"><span class="tecla">S</span>Apagar</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- defer: rodam na ordem, depois do KaTeX -->
+  <script defer src="questoes.js"></script>
+  <script defer src="script.js"></script>
+</body>
+</html>

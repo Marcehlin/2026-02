@@ -1,0 +1,76 @@
+#
+##### MH para simular valores da qui-quadrado inversa usando a uniforme
+#
+fdpfunction<-function(nu,x) x^{-nu/2-1}*exp(-1/(2*x))
+#
+n<-10000
+y<-NULL
+p<-NULL
+y[1]<-1
+aceit<-0
+set.seed(10)
+for (i in 2:n){
+	x_prop<-runif(1,0,100)
+	u<-runif(1,0,1)
+	p[i]<-min(1,fdpfunction(5,x_prop)/fdpfunction(5,y[i-1]))
+	if (u<=p[i]){ y[i]<-x_prop
+		aceit<-aceit+1}  else y[i]<-y[i-1]}
+plot(p)
+aceit
+#
+### Gráfico do traço
+#
+plot(y,type='l') # depois para tamanho de amostra n=10000
+#
+### sobreposição de histogramas ou densidades estimadas
+#
+plot(density(y[100:2500]))
+lines(density(y[5000:10000]),col='red')
+#
+library(coda)
+yf<-mcmc(y[100:10000])
+geweke.diag(yf)
+#
+# Análise de autocorrelação
+#
+autocorr(yf)
+autocorr.plot(yf)
+#
+effectiveSize(yf) # autocorrelações tão altas, que mesmo tendo uma amostra de quase 10000 valores, a amostra é considerada com tendo apenas 33 valores independentes
+#
+##### MH para simular valores da qui-quadrado inversa usando a gama
+#
+n<-10000
+y<-NULL
+p<-NULL
+y[1]<-1
+aceit<-0
+set.seed(10)
+for (i in 2:n){
+	x_prop<-rgamma(1,2,2)
+	u<-runif(1,0,1)
+	p[i]<-min(1,(fdpfunction(5,x_prop)*dgamma(y[i-1],2,2))/(fdpfunction(5,y[i-1])*dgamma(x_prop,2,2)))
+	if (u<=p[i]){ y[i]<-x_prop
+		aceit<-aceit+1}  else y[i]<-y[i-1]}
+plot(p)
+aceit
+#
+### Gráfico do traço
+#
+plot(y,type='l') # depois para tamanho de amostra n=10000
+#
+### sobreposição de histogramas ou densidades estimadas
+#
+plot(density(y[100:2500]))
+lines(density(y[5000:10000]),col='red')
+#
+library(coda)
+yf<-mcmc(y[100:10000])
+geweke.diag(yf)
+#
+# Análise de autocorrelação
+#
+autocorr(yf)
+autocorr.plot(yf)
+#
+effectiveSize(yf) # a amostra de quase 10000 valores representam na verdade uma amostra de 1612 valores independentes.
